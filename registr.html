@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Supernatural - Реєстрація Паранормального Явища</title>
+    <link rel="stylesheet" href="registr.css">
+    <script src="registr.js" defer></script>
+</head>
+<body class="grid-container">
+
+    <div class="container">
+        <header class="modern-Navbar">
+            <div class="Logo">Supernatural</div>
+            <nav>
+                <div class="nav-buttons">
+            <button><a href="index.html">Головна</a></button>
+            <button><a href="charecters.html"> Персонажі</a></button>
+            <button><a href="artifacts.html">Артефакти</a></button>
+            <button><a href="registr.html">Реєстрація Явища</a></button>
+            <button><a href="bestiary.html">Бестіарій</a></button>
+        </div>
+            </nav>
+        </header>
+
+        <div class="main">
+            <h2>Реєстрація Паранормального Явища</h2>
+            
+            <form id="phenomenonForm" class="supernatural-form">
+                <!-- ... (весь твій form-group без змін) ... -->
+                <div class="form-group">
+                    <label for="location">Місце події:</label>
+                    <input type="text" id="location" name="location" placeholder="Штат/місто" required>
+                    <span class="error" id="locationError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="witness">Мисливець:</label>
+                    <input type="text" id="witness" name="witness" placeholder="Дін Вінчестер, Сем Вінчестер..." required>
+                    <span class="error" id="witnessError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Тип паранормального явища:</label>
+                    <select id="type" name="type" required>
+                        <option value="">-- Оберіть тип --</option>
+                        <option value="ghost">Привид / Дух</option>
+                        <option value="demon">Демон</option>
+                        <option value="angel">Янгол / Архангел</option>
+                        <option value="werewolf">Перевертень</option>
+                        <option value="vampire">Вампір</option>
+                        <option value="witch">Відьма / Чаклун</option>
+                        <option value="other">Інше (вказати вручну)</option>
+                    </select>
+                    <span class="error" id="typeError"></span>
+                </div>
+
+                <div class="form-group" id="signsGroup" style="display: none;">
+                    <label id="signsLabel">Характерні ознаки явища:</label>
+                    <div id="dynamicSigns" class="checkbox-group"></div>
+                    <span class="error" id="signsError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Рівень небезпеки:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="danger" value="low" required> Низький</label>
+                        <label><input type="radio" name="danger" value="medium"> Середній</label>
+                        <label><input type="radio" name="danger" value="high"> Високий</label>
+                        <label><input type="radio" name="danger" value="apocalyptic"> Апокаліптичний</label>
+                    </div>
+                    <span class="error" id="dangerError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Додатковий опис явища:</label>
+                    <textarea id="description" name="description" rows="4" placeholder="Що саме бачили, чули, відчували..."></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">Зареєструвати явище</button>
+                    <button type="reset" class="reset-btn">Очистити</button>
+                </div>
+            </form>
+
+            <!-- Результат -->
+            <div id="result" class="result-container" style="display: none;">
+                <h3>✅ Явище успішно зареєстровано в журналі мисливців!</h3>
+                <div id="resultContent"></div>
+                <button id="newReportBtn" class="submit-btn">Зареєструвати нове явище</button>
+            </div>
+
+            <!-- Список справ -->
+            <div class="reports-section">
+                <h2>Зареєстровані справи</h2>
+                <div id="reportsList" class="reports-list"></div>
+                
+                <button id="clearAllBtn" class="reset-btn" style="margin-top: 15px;">
+                    Очистити всі справи
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО -->
+    <div id="confirmModal">
+        <div class="modal-content">
+            <h3>Підтвердження видалення</h3>
+            <p id="confirmMessage">Ви дійсно хочете видалити цю справу?</p>
+            
+            <div class="modal-buttons" style="margin-top: 25px; display: flex; gap: 15px; justify-content: center;">
+                <button id="confirmCancel" class="reset-btn">Скасувати</button>
+                <button id="confirmDelete" class="submit-btn" style="background: #8B0000;">Видалити</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

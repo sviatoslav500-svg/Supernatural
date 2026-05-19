@@ -1,0 +1,268 @@
+/* ====================== SUPERNATURAL STYLE ====================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to bottom, #0a0a0a, #1a0f0a);
+    color: #e5d9c0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ====================== CONTAINER ====================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==================== NAVBAR ==================== */
+.modern-Navbar {
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 3px solid #8B0000;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(139, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+}
+
+.Logo {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #ffcc00;
+    text-shadow: 
+        0 0 10px #ff3300,
+        0 0 20px #8B0000,
+        3px 3px 0 #000;
+    letter-spacing: 4px;
+}
+
+nav {
+    margin-top: 12px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-buttons button {
+    background: #1a0f0a;
+    color: #e8d5b8;
+    border: 2px solid #8B0000;
+    padding: 10px 22px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-buttons button a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-buttons button:hover {
+    background: #8B0000;
+    color: #ffcc00;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(255, 60, 0, 0.6);
+}
+
+.nav-buttons button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    transition: width 0.3s ease;
+}
+
+.nav-buttons button:hover::after {
+    width: 100%;
+}
+
+/* ====================== MAIN CONTENT ====================== */
+.main {
+    padding: 40px 20px;
+}
+
+.main h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #ffcc00;
+    text-shadow: 
+        0 0 15px #8B0000,
+        3px 3px 0 #000;
+    letter-spacing: 2px;
+}
+
+/* ====================== TABLE ====================== */
+.characters-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(20, 20, 20, 0.85);
+    border: 3px solid #8B0000;
+    box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.characters-table th {
+    background: #1a0f0a;
+    color: #ffcc00;
+    padding: 18px 12px;
+    text-align: left;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 3px solid #8B0000;
+}
+
+.characters-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #3a2a2a;
+    vertical-align: middle;
+}
+
+.characters-table tr:hover {
+    background: rgba(139, 0, 0, 0.15);
+    transition: background 0.3s ease;
+}
+
+.td-photo {
+    width: 90px;
+    text-align: center;
+}
+
+.td-photo img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 2px solid #8B0000;
+    border-radius: 6px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.td-photo img:hover {
+    transform: scale(1.12) rotate(3deg);
+    border-color: #ffcc00;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 768px) {
+    .main h2 {
+        font-size: 2.2rem;
+    }
+    
+    .nav-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .characters-table th,
+    .characters-table td {
+        padding: 12px 8px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Додаткові містичні акценти */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(139, 0, 0, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+/* Картки */
+.bestiary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.monster-card {
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #333;
+}
+
+.monster-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+}
+
+.card-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.monster-card:hover .card-image img {
+    transform: scale(1.08);
+}
+
+/* Модальне вікно */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #111;
+    max-width: 600px;
+    width: 90%;
+    margin: 20px;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #ffd700;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-image {
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}

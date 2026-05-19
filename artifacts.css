@@ -1,0 +1,253 @@
+/* ===================== SUPERNATURAL STYLE CSS ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cinzel', 'Georgia', serif;
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a0f0a 100%);
+    color: #e8d5b8;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==================== CONTAINER & GRID ==================== */
+.grid-container {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* ==================== NAVBAR ==================== */
+.modern-Navbar {
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 3px solid #8B0000;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(139, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+}
+
+.Logo {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #ffcc00;
+    text-shadow: 
+        0 0 10px #ff3300,
+        0 0 20px #8B0000,
+        3px 3px 0 #000;
+    letter-spacing: 4px;
+}
+
+nav {
+    margin-top: 12px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-buttons button {
+    background: #1a0f0a;
+    color: #e8d5b8;
+    border: 2px solid #8B0000;
+    padding: 10px 22px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-buttons button a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-buttons button:hover {
+    background: #8B0000;
+    color: #ffcc00;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(255, 60, 0, 0.6);
+}
+
+.nav-buttons button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    transition: width 0.3s ease;
+}
+
+.nav-buttons button:hover::after {
+    width: 100%;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.main h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 3.2rem;
+    color: #ffcc00;
+    text-shadow: 
+        0 0 15px #8B0000,
+        4px 4px 0 #000;
+    margin-bottom: 50px;
+    letter-spacing: 6px;
+    position: relative;
+    display: inline-block;
+}
+
+.main h2::after {
+    content: '';
+    position: absolute;
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #8B0000, transparent);
+    bottom: -12px;
+    left: 10%;
+}
+
+/* ==================== ARTIFACTS TABLE ==================== */
+.artifacts-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 25px 35px;
+    margin: 0 auto;
+}
+
+.artifacts-table td {
+    vertical-align: top;
+    padding: 15px;
+    transition: all 0.4s ease;
+}
+
+.td-photo {
+    position: relative;
+}
+
+.td-photo img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border: 6px solid #3a2a1f;
+    border-radius: 8px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.8),
+        0 0 0 4px #8B0000,
+        inset 0 0 20px rgba(139, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+}
+
+.td-photo img:hover {
+    transform: scale(1.12) rotate(2deg);
+    border-color: #ffcc00;
+    box-shadow: 
+        0 20px 40px rgba(139, 0, 0, 0.7),
+        0 0 0 6px #ffcc00;
+}
+
+.artifacts-table strong {
+    display: block;
+    margin-top: 18px;
+    font-size: 1.35rem;
+    color: #e8d5b8;
+    text-shadow: 2px 2px 4px #000;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+}
+
+/* ==================== MODAL (JS Photo Viewer) ==================== */
+#js-photo-viewer {
+    background: rgba(10, 8, 6, 0.97) !important;
+}
+
+#js-photo-viewer img {
+    border: 8px solid #3a2a1f !important;
+    box-shadow: 
+        0 0 50px rgba(139, 0, 0, 0.9),
+        0 0 80px rgba(255, 204, 0, 0.3) !important;
+    border-radius: 6px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+    .artifacts-table td img {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .main h2 {
+        font-size: 2.6rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .artifacts-table {
+        border-spacing: 15px 25px;
+    }
+}
+
+/* ==================== SCROLLBAR & DECORATIVE ==================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a0f0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8B0000;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff3300;
+}
+
+/* Subtle background texture */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/5z3kL9p.png') repeat;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: -1;
+}
